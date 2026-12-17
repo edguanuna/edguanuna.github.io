@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rose Pruner · Edison Guanuna</title>
+  <meta name="description" content="Photograph a rose bush, get numbered cut marks and the month to make each cut.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../style.css?v=4">
+</head>
+<body>
+
+  <main class="wrap">
+    <a class="back" href="../../"><svg class="icon"><use href="../../icons.svg#arrow-left"/></svg>All projects</a>
+
+    <article class="project">
+      <h1>Rose Pruner</h1>
+      <div class="meta">
+        <span class="tag">December 2026</span>
+        <span class="tag">Python</span>
+        <span class="tag">Flask</span>
+        <span class="tag">Claude API</span>
+        <a class="tag" href="https://github.com/edguanuna/heritage-rose-pruner"><svg class="icon"><use href="../../icons.svg#github"/></svg>Code on GitHub</a>
+      </div>
+
+      <p class="lede">Pruning roses is confusing if you've never done it. This app lets a beginner take a photo of a rose bush on their phone and get back numbered marks showing exactly where to cut, what month to do it, and one sentence on why.</p>
+
+      <div class="shots">
+        <figure data-reveal="fade-right">
+          <img src="../../images/rose-pruner/result.jpg" alt="Result page: a rose bush photo with two numbered cut marks and a list of cuts for January">
+          <figcaption>The result: each cut is numbered and grouped by month.</figcaption>
+        </figure>
+        <figure data-reveal="fade-left">
+          <img src="../../images/rose-pruner/zoom.jpg" alt="Zoomed view of cut 2 with a diagram showing a 45-degree cut 6 mm above a bud">
+          <figcaption>Tap a number to zoom in and see how to make the cut.</figcaption>
+        </figure>
+      </div>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#camera"/></svg>How it works</h2>
+        <ol>
+          <li><strong>Take a photo.</strong> On my phone I open a page served by my Mac over home Wi-Fi, pick the rose type (or "I don't know"), and take a picture. A passcode keeps anyone else on the network from using it.</li>
+          <li><strong>One call to Claude.</strong> The Mac sends the photo to Claude's vision model with San Diego pruning rules for three common types: hybrid tea, floribunda/shrub, and heritage (old garden) roses. Claude returns structured JSON: the pixel location of each cut, whether to shorten the cane or remove it at the base, the month, and a short reason. If you picked "I don't know," it guesses the type in that same call, so there's never a second pass.</li>
+          <li><strong>Draw the result.</strong> Python places numbered markers so they never overlap and builds a single tap-to-zoom page that goes back to the phone.</li>
+        </ol>
+
+        <div class="stats">
+          <div class="stat"><svg class="icon"><use href="../../icons.svg#timer"/></svg><b>~15 s</b><span>photo to result</span></div>
+          <div class="stat"><svg class="icon"><use href="../../icons.svg#coins"/></svg><b>~$0.045</b><span>per photo</span></div>
+          <div class="stat"><svg class="icon"><use href="../../icons.svg#zap"/></svg><b>1</b><span>model call per photo</span></div>
+        </div>
+      </section>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#library"/></svg>Tech stack</h2>
+        <dl class="stack">
+          <dt>Languages</dt>
+          <dd><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></dd>
+          <dt>AI</dt>
+          <dd><span class="tag">Claude Opus 5.5 (Anthropic API)</span><span class="tag">Vision</span><span class="tag">Structured JSON outputs</span><span class="tag">Prompt design</span></dd>
+          <dt>Libraries &amp; frameworks</dt>
+          <dd><span class="tag">Anthropic Python SDK</span><span class="tag">Flask</span><span class="tag">Pillow</span><span class="tag">pillow-heif</span></dd>
+          <dt>Tools</dt>
+          <dd><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">macOS</span><span class="tag">iPhone (Safari)</span></dd>
+        </dl>
+      </section>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#lightbulb"/></svg>Decisions that mattered</h2>
+        <ul>
+          <li><strong>Keep the model's output small.</strong> Claude only says where, when, and a one-line why. Less text is faster, cheaper, and easier for a beginner to follow.</li>
+          <li><strong>Hard-code the technique.</strong> How to cut never changes (45° angle, about 6&nbsp;mm above an outward-facing bud, flush at the base when removing a cane), so it lives in fixed diagrams instead of being generated each time.</li>
+          <li><strong>No deployment.</strong> My Mac is the server and my phone is the camera. Nothing to host, and every result is saved on my Mac.</li>
+        </ul>
+      </section>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#rocket"/></svg>Next steps</h2>
+        <div class="next">
+          <p><strong>Add SAM&nbsp;3 for exact cane outlines.</strong> Meta's Segment Anything model can trace each cane as its own mask. The plan was to run it locally, number every cane, and let Claude choose cuts by cane number instead of by pixel position.</p>
+          <p>It wasn't needed: on clear photos, Claude placed cuts correctly on its own. But it would help in the harder cases, like a dense bush with crossing canes, bad lighting, or a busy background, where it's hard to tell which outline belongs to which cane.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Edison Guanuna</span>
+      <a href="https://github.com/edguanuna">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous"></script>
+  <script src="../../site.js?v=4"></script>
+</body>
+</html>
