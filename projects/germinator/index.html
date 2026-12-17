@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Germinator · Edison Guanuna</title>
+  <meta name="description" content="A seed-planting robot built from scratch: it finds dirt with a depth camera, plans the shortest route, and drops a seed at each spot.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../style.css?v=5">
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="../../"><svg class="icon"><use href="../../icons.svg#arrow-left"/></svg>All projects</a>
+
+    <article class="project">
+      <h1>Germinator</h1>
+      <div class="meta">
+        <span class="tag">Fall 2023</span>
+        <span class="tag">UC Berkeley · EECS/ME C106A</span>
+        <span class="tag">Team of 4</span>
+        <span class="tag">ROS</span>
+        <span class="tag">OpenCV</span>
+        <a class="tag" href="https://github.com/edguanuna/Germinator"><svg class="icon"><use href="../../icons.svg#github"/></svg>Code on GitHub</a>
+      </div>
+
+      <p class="lede">A seed-planting robot we built from scratch for UC Berkeley's intro robotics course. It uses a depth camera to find patches of dirt, plans the shortest route through them, drives to each one and drops a seed. The bigger idea: automated, large-scale tree planting for reforestation.</p>
+
+      <div class="gallery">
+        <figure data-reveal="fade-up">
+          <img src="../../images/germinator/front.jpg" alt="The finished robot from the front: clear acrylic chassis, four wheels, blue 3D-printed parts and googly eyes" loading="lazy">
+          <figcaption>The finished robot (the eyes are for morale).</figcaption>
+        </figure>
+        <figure data-reveal="fade-up" data-aos-delay="80">
+          <img src="../../images/germinator/side.jpg" alt="Side view of the robot showing the wiring, breadboard and wheel encoders" loading="lazy">
+          <figcaption>Wired up, with encoders on the rear wheels.</figcaption>
+        </figure>
+        <figure data-reveal="fade-up" data-aos-delay="160">
+          <img src="../../images/germinator/dispenser.jpg" alt="Close-up of the servo-driven paddle-wheel seed dispenser" loading="lazy">
+          <figcaption>The servo-driven paddle-wheel seed dispenser.</figcaption>
+        </figure>
+      </div>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#users"/></svg>My part</h2>
+        <p>I worked on planning and perception. I wrote the path planner, a dynamic-programming solver for the traveling-salesperson problem that finds the shortest loop through every dirt patch and back to the start, and helped bring up the color camera pipeline that feeds it.</p>
+      </section>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#route"/></svg>How it works</h2>
+        <ol>
+          <li><strong>Sense.</strong> An Intel RealSense depth camera looks over the area. OpenCV picks out dirt-colored regions, scikit-learn's K-means groups them into planting zones, and the center of each zone is published to ROS as an X, Y, Z target. We started with HSV color thresholds but switched to RGB, which held up better under our lighting.</li>
+          <li><strong>Plan.</strong> The planner takes those targets and solves the traveling-salesperson problem to find the most efficient order. Bézier curves then shape a smooth path that enters each seed spot already pointed toward the next one, and returns to the start in its original orientation. The waypoints (x, y, heading) are shown in RViz and sent to the drive system.</li>
+          <li><strong>Act.</strong> A Raspberry Pi 4 drives four DC motors through an L298N motor driver. Photo-interrupter encoders on the rear wheels measure how far each side has traveled, closing the loop so the robot follows the planned path. At each target a servo turns a paddle wheel that drops one seed.</li>
+        </ol>
+
+        <div class="figs">
+          <figure>
+            <img src="../../images/germinator/clusters.jpg" alt="Camera image of the floor with four colored target regions, each marked with a black center point" loading="lazy">
+            <figcaption>Perception: target zones found by color and K-means, with their centers.</figcaption>
+          </figure>
+          <figure>
+            <img src="../../images/germinator/trajectory.jpg" alt="Plot of the robot's planned trajectory: a smooth loop from the start through three seed points and back" loading="lazy">
+            <figcaption>Planning: the shortest loop through three seed points and back to start.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#wrench"/></svg>Building it from scratch</h2>
+        <ul>
+          <li><strong>No kit.</strong> We skipped the course's standard TurtleBot to learn every layer ourselves. The chassis is laser-cut from ¼&nbsp;in acrylic, with 3D-printed motor mounts, axles, seed basin and dispenser, made at Berkeley's Jacobs Hall makerspace mostly from scrap material.</li>
+          <li><strong>Simpler beats ambitious.</strong> The first plan was a mechanism that digs a hole for each seed. It didn't fit the budget or timeline, so we switched to a paddle wheel that drops seeds.</li>
+          <li><strong>When a sensor doesn't work, change it.</strong> We started with an accelerometer and gyroscope to track position, but the data was too noisy. We switched to wheel encoders, which meant a new chassis, reprinted adapters and shimmed motors.</li>
+          <li><strong>Offload the heavy work.</strong> Image processing kept crashing the Raspberry Pi, so we moved processing to a separate machine.</li>
+        </ul>
+      </section>
+
+      <div class="stats" data-reveal>
+        <div class="stat"><svg class="icon"><use href="../../icons.svg#users"/></svg><b>4</b><span>engineers</span></div>
+        <div class="stat"><svg class="icon"><use href="../../icons.svg#timer"/></svg><b>~1 month</b><span>idea to robot</span></div>
+        <div class="stat"><svg class="icon"><use href="../../icons.svg#cog"/></svg><b>0</b><span>kits used</span></div>
+      </div>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#scan-eye"/></svg>Results</h2>
+        <p>Every subsystem worked on its own: sensing found the targets, planning built the route, and the drive and dispenser followed it, dropping a seed at each spot and returning to the start. Each part published its data to ROS for the others to use. The piece we didn't finish was running all of them together end to end, and we never got to test it outdoors.</p>
+        <p>The main lesson: we spread our time across every goal at once. Getting reliable driving working right after the first planning milestone, before moving on to the depth camera, would have gotten us to a fully integrated robot.</p>
+      </section>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#library"/></svg>Tech stack</h2>
+        <dl class="stack">
+          <dt>Languages</dt>
+          <dd><span class="tag">Python</span></dd>
+          <dt>Robotics</dt>
+          <dd><span class="tag">ROS Noetic</span><span class="tag">RViz</span><span class="tag">Ubuntu MATE 20.04</span></dd>
+          <dt>Vision</dt>
+          <dd><span class="tag">Intel RealSense D435i</span><span class="tag">librealsense</span><span class="tag">OpenCV</span><span class="tag">scikit-learn (K-means)</span></dd>
+          <dt>Algorithms</dt>
+          <dd><span class="tag">Traveling-salesperson (dynamic programming)</span><span class="tag">Bézier trajectories</span><span class="tag">Closed-loop control</span></dd>
+          <dt>Hardware</dt>
+          <dd><span class="tag">Raspberry Pi 4B</span><span class="tag">L298N motor driver</span><span class="tag">DC motors</span><span class="tag">Photo-interrupter encoders</span><span class="tag">Servo</span></dd>
+          <dt>Fabrication</dt>
+          <dd><span class="tag">CAD</span><span class="tag">3D printing</span><span class="tag">Laser cutting</span></dd>
+          <dt>Tools</dt>
+          <dd><span class="tag">Git</span><span class="tag">GitHub</span></dd>
+        </dl>
+      </section>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#rocket"/></svg>Next steps</h2>
+        <div class="next">
+          <p><strong>Integrate and field-test.</strong> Run sensing, planning and driving as one system, then take it outside onto real dirt.</p>
+          <p><strong>Tighter control.</strong> Replace the simple feedback loop with a tuned PID controller for more accurate driving.</p>
+          <p><strong>Know where it is.</strong> Add GPS or an overhead camera for real-time localization, so the robot can correct its position as it goes.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Edison Guanuna</span>
+      <a href="https://github.com/edguanuna">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous"></script>
+  <script src="../../site.js?v=5"></script>
+</body>
+</html>
