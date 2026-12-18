@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Receipt Recipes · Edison Guanuna</title>
-  <meta name="description" content="Photograph a grocery receipt, get 2 healthy recipes you can make with what you bought. Try the free live demo.">
+  <meta name="description" content="Take a picture of a grocery receipt and get 2 healthy recipes you can make with what you bought. Free live demo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -28,32 +28,32 @@
         <a class="tag" href="https://github.com/edguanuna/receipt-recipes"><svg class="icon"><use href="../../icons.svg#github"/></svg>Code on GitHub</a>
       </div>
 
-      <p class="lede">After a grocery run it's not always obvious what to cook. This app lets me take a photo of the receipt on my phone and get back 2 healthy recipes I can make with what I just bought, assuming basics like salt, oil and spices are already in the kitchen. It also remembers what's in my pantry and fridge, so food about to go off gets cooked first. <a href="https://edguanuna.github.io/receipt-recipes/">Try it here</a>: a free demo with sample receipts, no sign-up.</p>
+      <p class="lede">I'd get home from the grocery store and still have no idea what to make for dinner. So I built an app for it. I take a picture of the receipt on my phone and it gives me 2 healthy recipes I can make with what I just bought, assuming I already have basics like salt, oil and spices. It also keeps track of what's in my pantry and fridge, so stuff that's about to go bad gets used first. <a href="https://edguanuna.github.io/receipt-recipes/">You can try it here</a> with sample receipts. It's free and there's no sign-up.</p>
 
       <div class="shots">
         <figure data-reveal="fade-right">
           <img src="../../images/receipt-recipes/check.jpg" alt="Check-your-receipt screen: Tesco receipt lines like MLD WHT CHDR mapped to cheddar cheese and marked in stock, snacks marked not for cooking">
-          <figcaption>Claude reads the receipt's abbreviations; I tap away anything it got wrong.</figcaption>
+          <figcaption>Claude figures out the receipt shorthand. I tap off anything it got wrong.</figcaption>
         </figure>
         <figure data-reveal="fade-left">
           <img src="../../images/receipt-recipes/picks.jpg" alt="Tonight's picks: a cheesy chicken skillet that uses up chicken breast, a shakshuka, and a before-it-goes-off salad for the spinach">
-          <figcaption>Two recipes in different styles, plus one for food about to go off.</figcaption>
+          <figcaption>Two different recipes, plus one for the spinach before it goes bad.</figcaption>
         </figure>
       </div>
 
       <section data-reveal>
         <h2><svg class="icon"><use href="../../icons.svg#camera"/></svg>How it works</h2>
         <ol>
-          <li><strong>Take a photo.</strong> On my phone I open a page served by my Mac over home Wi-Fi and photograph the receipt.</li>
-          <li><strong>Claude reads it.</strong> Claude Opus 5.5 turns each line into structured JSON and maps store abbreviations to a fixed ingredient list: <code>MLD WHT CHDR</code> becomes cheddar cheese, snacks and household items are left out, and voided lines are skipped. No store-specific code database needed.</li>
-          <li><strong>I confirm the groceries.</strong> Reading isn't perfectly consistent, so I check the list, fix anything wrong, and add what it missed. Everything I keep goes into a saved pantry, so recipes can combine this receipt with what's left from earlier ones.</li>
-          <li><strong>The Mac picks 2 recipes.</strong> A database of 41 healthy recipes is matched against my groceries. If fewer than 2 fit, Claude Sonnet 5.5 writes one using only what I bought, labeled as AI-written. Each card has a "show me a different recipe" button. Food that's about to go off counts extra, and if neither pick uses it, a third "before it goes off" recipe is added for it.</li>
+          <li><strong>Take a photo.</strong> My Mac hosts a page on my home Wi-Fi. I open it on my phone and snap the receipt.</li>
+          <li><strong>Claude reads it.</strong> Claude Opus 5.5 goes line by line and matches each item to an ingredient on my list, so <code>MLD WHT CHDR</code> turns into cheddar cheese. It skips snacks, household stuff and voided lines. I didn't have to build a database of store codes for this, which was the part I was dreading.</li>
+          <li><strong>I check the list.</strong> It doesn't read the same receipt exactly the same way every time, so I take a quick look, fix anything off and add whatever it missed. Then it all goes into my saved pantry, so recipes can use this trip plus whatever's left from the last one.</li>
+          <li><strong>It picks 2 recipes.</strong> My Mac checks my groceries against 41 healthy recipes I put together. If fewer than 2 work, Claude Sonnet 5.5 writes one using only what I have, and it's labeled as AI-written. If I don't like a pick, I can swap it. Food that's close to going bad gets priority, and if neither recipe uses it, a third one shows up just for that.</li>
         </ol>
 
         <div class="figs" style="grid-template-columns: 1fr;">
           <figure>
             <img src="../../images/receipt-recipes/architecture.jpg" alt="Diagram: phone sends the photo to the Mac server, which calls Claude Opus to read it; confirmed groceries go back to the server, which picks recipes from its database and calls Claude Sonnet only if needed">
-            <figcaption>Claude reads the receipt; picking recipes runs on the Mac with no AI unless the database comes up short.</figcaption>
+            <figcaption>Claude only reads the receipt. Recipes get picked on my Mac, and AI only steps in if my list comes up short.</figcaption>
           </figure>
         </div>
 
@@ -66,28 +66,28 @@
 
       <section data-reveal>
         <h2><svg class="icon"><use href="../../icons.svg#route"/></svg>Picking two different recipes</h2>
-        <p>Every recipe has a slot for each ingredient, and a slot can accept substitutes (chicken breast or thighs). A recipe is makeable when every required slot is filled by something I bought or a pantry basic. Its score is mostly how many of my groceries it uses, plus a small bonus for protein per calorie.</p>
-        <p>To keep the two picks from being near-duplicates, each recipe becomes a vector across five groups: cooking style (40%), main protein (25%), ingredients (20%), meal type (10%) and cooking method (5%). Similarity is the dot product, from 0 to 1. Each next recipe is chosen by <em>0.5 × quality − 0.5 × similarity to what's already shown</em>, a method from search ranking called maximal marginal relevance, with a small penalty for breakfast-only or snack-only dishes so the second pick is usually a full meal.</p>
-        <p>Recipes missing exactly one ingredient become "add one more ingredient" suggestions, like <em>+ cucumber → Tuna Rice Bowl with Cucumber</em>.</p>
+        <p>Each recipe lists what it needs, and some ingredients can be swapped (chicken breast or thighs both work). If I have everything it needs, counting pantry basics, I can make it. Recipes that use more of what I bought score higher, with a small bump for more protein per calorie.</p>
+        <p>The hard part was keeping the two picks from being basically the same dish. I turned each recipe into a vector based on its cooking style (40%), main protein (25%), ingredients (20%), meal type (10%) and cooking method (5%), then compared them with a dot product, which gives a score from 0 to 1. Each next pick has to balance being a good fit against being too similar to what's already on screen, using <em>0.5 × quality − 0.5 × similarity</em>. It's a search-ranking trick called maximal marginal relevance. Breakfast-only and snack-only dishes take a small hit, so the second pick is usually an actual meal.</p>
+        <p>If a recipe is only missing one thing, it shows up as an idea for next time, like <em>+ cucumber → Tuna Rice Bowl with Cucumber</em>.</p>
       </section>
 
       <section data-reveal>
-        <h2><svg class="icon"><use href="../../icons.svg#timer"/></svg>A pantry that remembers</h2>
-        <p>Groceries I confirm are saved, each with the day I bought it. A shelf-life table for every ingredient guesses freshness: 2 days or fewer left is <em>use soon</em>, and anything past its shelf life is left out of recipes until I say I still have it. Each use-soon item a recipe uses adds 15 points to its score, on top of 10 for any ingredient I have, so chicken bought two days ago gets cooked before rice bought last month.</p>
-        <p>Claude can only name ingredients from a fixed list of 68, enforced by the output schema, so <code>GV LG BRWN EGGS</code> always becomes plain eggs. A cooking ingredient that isn't on the list, like tahini or hot sauce, goes into a queue instead of being dropped, and one command turns the queue into GitHub issues (one per food, with how often it's been seen and how receipts print it), so I know which recipes to add next.</p>
+        <h2><svg class="icon"><use href="../../icons.svg#timer"/></svg>Keeping track of the pantry</h2>
+        <p>Everything I check off gets saved with the date I bought it. I gave each ingredient a rough shelf life, so the app can guess what's still good. Anything with 2 days or less left gets a <em>use soon</em> tag, and anything past its shelf life stays out of recipes until I say I still have it. Every ingredient a recipe uses is worth 10 points, and use-soon ones get 15 extra, so chicken from two days ago gets cooked before rice from last month.</p>
+        <p>Claude can only pick from my list of 68 ingredients, so <code>GV LG BRWN EGGS</code> is just eggs. When it finds something I don't have recipes for yet, like tahini or hot sauce, it doesn't throw it away. It saves it to a list, and one command turns that list into GitHub issues, one per food, with how often it's come up. That tells me which recipes to add next.</p>
       </section>
 
       <section data-reveal>
-        <h2><svg class="icon"><use href="../../icons.svg#zap"/></svg>A free live demo</h2>
-        <p>The <a href="https://edguanuna.github.io/receipt-recipes/">demo</a> runs the whole app in the browser: pick one of three sample receipts, check it, watch the pantry and fridge light up with what you bought, and get recipes. "Something else" swaps a recipe, and when the ideas run out a back button returns to the last one. It's free to host and costs nothing per visitor because nothing calls an API: the receipt readings were recorded ahead of time, and the recipe matching is a JavaScript port of the Python engine. A test runs both on 300 kitchens and fails if they ever pick different recipes.</p>
+        <h2><svg class="icon"><use href="../../icons.svg#zap"/></svg>Live demo</h2>
+        <p>I wanted people to be able to try it without me paying for every visit, so I made a <a href="https://edguanuna.github.io/receipt-recipes/">demo</a> that runs entirely in the browser. You pick one of three sample receipts, check it, watch your pantry and fridge fill up, and get recipes. Nothing calls an API. I recorded what Claude read from each receipt ahead of time, and I rewrote the recipe picker in JavaScript. There's a test that runs both versions on 300 made-up kitchens and fails if they ever disagree.</p>
         <div class="shots">
           <figure data-reveal="fade-right">
             <img src="../../images/receipt-recipes/demo-home.jpg" alt="Demo home screen: a big Scan a new receipt card, and an In your kitchen summary with spinach and chicken breast marked use soon">
-            <figcaption>Scanning a receipt is front and center.</figcaption>
+            <figcaption>The home screen. Scanning a receipt is the main thing.</figcaption>
           </figure>
           <figure data-reveal="fade-left">
             <img src="../../images/receipt-recipes/demo-fridge.jpg" alt="Demo fridge with its door open: items I have glow, missing ones are grey outlines, chicken breast has a use soon badge">
-            <figcaption>Every ingredient has a spot. What I have lights up.</figcaption>
+            <figcaption>Everything has its own spot in the fridge, and what you have lights up.</figcaption>
           </figure>
         </div>
       </section>
@@ -107,22 +107,22 @@
       </section>
 
       <section data-reveal>
-        <h2><svg class="icon"><use href="../../icons.svg#lightbulb"/></svg>Decisions that mattered</h2>
+        <h2><svg class="icon"><use href="../../icons.svg#lightbulb"/></svg>Why I built it this way</h2>
         <ul>
-          <li><strong>No store-code database.</strong> Every chain abbreviates differently and there's no universal list, so Claude maps receipt lines to my own fixed ingredient list instead.</li>
-          <li><strong>Two models, each where it fits.</strong> Opus only for reading messy receipt photos; the cheaper Sonnet for the occasional written recipe.</li>
-          <li><strong>A recipe database first, AI second.</strong> Tested recipes give predictable, healthy results; AI only fills the gap and is labeled when it does.</li>
-          <li><strong>A confirm step.</strong> The same receipt can read slightly differently between runs, so a quick check before picking recipes keeps results right.</li>
+          <li><strong>No store-code database.</strong> Every store abbreviates things differently and there's no master list, so Claude matches lines to my own ingredient list instead.</li>
+          <li><strong>Two models.</strong> Opus handles the messy receipt photos. The cheaper Sonnet writes a recipe every now and then.</li>
+          <li><strong>My recipes first, AI second.</strong> Recipes I've already checked are predictable and healthy. AI only fills in the gaps, and it's labeled when it does.</li>
+          <li><strong>A quick check before cooking.</strong> The same receipt can come back a little different between runs, so I look it over before it picks recipes.</li>
           <li><strong>No app to install.</strong> My Mac is the server and my phone's browser is the camera.</li>
-          <li><strong>A closed ingredient list, with a way in.</strong> Limiting Claude to known ingredients keeps matching reliable; queueing the unknown ones as GitHub issues means the list grows from what people actually buy.</li>
-          <li><strong>A demo that can't run up a bill.</strong> Recorded readings and an in-browser engine let anyone try it for free, with a test keeping the two engines in step.</li>
+          <li><strong>A fixed ingredient list that can grow.</strong> Sticking to ingredients I know keeps matching reliable, and the GitHub issues show me what people actually buy so I know what to add.</li>
+          <li><strong>A free demo.</strong> Recorded receipts and a browser version of the picker mean anyone can try it without costing me anything.</li>
         </ul>
       </section>
 
       <section data-reveal>
         <h2><svg class="icon"><use href="../../icons.svg#rocket"/></svg>Next steps</h2>
         <div class="next">
-          <p><strong>Later:</strong> real nutrition data from USDA FoodData Central, saved recipes, dietary and allergy preferences, and a passcode so only I can use it.</p>
+          <p><strong>Later:</strong> real nutrition data from USDA FoodData Central, saving recipes I like, diet and allergy settings, and a passcode so it's just for me.</p>
         </div>
       </section>
     </article>
