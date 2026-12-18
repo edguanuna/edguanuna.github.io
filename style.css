@@ -86,6 +86,9 @@ h1, h2, h3 { font-family: var(--head); letter-spacing: -0.02em; font-weight: 600
 }
 a.tag { transition: background .15s ease; }
 a.tag:hover { background: color-mix(in srgb, var(--accent) 16%, #f1eee7); }
+/* Links inside text */
+.project p a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.project p a:hover { text-decoration-thickness: 2px; }
 
 footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--line); padding-top: 22px; }

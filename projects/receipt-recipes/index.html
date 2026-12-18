@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Receipt Recipes · Edison Guanuna</title>
-  <meta name="description" content="Photograph a grocery receipt, get 2 healthy recipes you can make with what you bought.">
+  <meta name="description" content="Photograph a grocery receipt, get 2 healthy recipes you can make with what you bought. Try the free live demo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
-  <link rel="stylesheet" href="../../style.css?v=6">
+  <link rel="stylesheet" href="../../style.css?v=7">
 </head>
 <body>
 
@@ -24,10 +24,11 @@
         <span class="tag">Python</span>
         <span class="tag">FastAPI</span>
         <span class="tag">Claude API</span>
+        <a class="tag" href="https://edguanuna.github.io/receipt-recipes/"><svg class="icon"><use href="../../icons.svg#zap"/></svg>Try the live demo</a>
         <a class="tag" href="https://github.com/edguanuna/receipt-recipes"><svg class="icon"><use href="../../icons.svg#github"/></svg>Code on GitHub</a>
       </div>
 
-      <p class="lede">After a grocery run it's not always obvious what to cook. This app lets me take a photo of the receipt on my phone and get back 2 healthy recipes I can make with what I just bought, assuming basics like salt, oil and spices are already in the kitchen.</p>
+      <p class="lede">After a grocery run it's not always obvious what to cook. This app lets me take a photo of the receipt on my phone and get back 2 healthy recipes I can make with what I just bought, assuming basics like salt, oil and spices are already in the kitchen. It also remembers what's in my pantry and fridge, so food about to go off gets cooked first. <a href="https://edguanuna.github.io/receipt-recipes/">Try it here</a>: a free demo with sample receipts, no sign-up.</p>
 
       <div class="shots">
         <figure data-reveal="fade-right">
@@ -45,8 +46,8 @@
         <ol>
           <li><strong>Take a photo.</strong> On my phone I open a page served by my Mac over home Wi-Fi and photograph the receipt.</li>
           <li><strong>Claude reads it.</strong> Claude Opus 5.5 turns each line into structured JSON and maps store abbreviations to a fixed ingredient list: <code>MLD WHT CHDR</code> becomes cheddar cheese, snacks and household items are left out, and voided lines are skipped. No store-specific code database needed.</li>
-          <li><strong>I confirm the groceries.</strong> Reading isn't perfectly consistent, so I check the list, fix anything wrong, and add what it missed.</li>
-          <li><strong>The Mac picks 2 recipes.</strong> A database of 41 healthy recipes is matched against my groceries. If fewer than 2 fit, Claude Sonnet 5.5 writes one using only what I bought, labeled as AI-written. Each card has a "show me a different recipe" button.</li>
+          <li><strong>I confirm the groceries.</strong> Reading isn't perfectly consistent, so I check the list, fix anything wrong, and add what it missed. Everything I keep goes into a saved pantry, so recipes can combine this receipt with what's left from earlier ones.</li>
+          <li><strong>The Mac picks 2 recipes.</strong> A database of 41 healthy recipes is matched against my groceries. If fewer than 2 fit, Claude Sonnet 5.5 writes one using only what I bought, labeled as AI-written. Each card has a "show me a different recipe" button. Food that's about to go off counts extra, and if neither pick uses it, a third "before it goes off" recipe is added for it.</li>
         </ol>
 
         <div class="figs" style="grid-template-columns: 1fr;">
@@ -71,6 +72,27 @@
       </section>
 
       <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#timer"/></svg>A pantry that remembers</h2>
+        <p>Groceries I confirm are saved, each with the day I bought it. A shelf-life table for every ingredient guesses freshness: 2 days or fewer left is <em>use soon</em>, and anything past its shelf life is left out of recipes until I say I still have it. Each use-soon item a recipe uses adds 15 points to its score, on top of 10 for any ingredient I have, so chicken bought two days ago gets cooked before rice bought last month.</p>
+        <p>Claude can only name ingredients from a fixed list of 68, enforced by the output schema, so <code>GV LG BRWN EGGS</code> always becomes plain eggs. A cooking ingredient that isn't on the list, like tahini or hot sauce, goes into a queue instead of being dropped, and one command turns the queue into GitHub issues (one per food, with how often it's been seen and how receipts print it), so I know which recipes to add next.</p>
+      </section>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#zap"/></svg>A free live demo</h2>
+        <p>The <a href="https://edguanuna.github.io/receipt-recipes/">demo</a> runs the whole app in the browser: pick one of three sample receipts, check it, watch the pantry and fridge light up with what you bought, and get recipes. "Something else" swaps a recipe, and when the ideas run out a back button returns to the last one. It's free to host and costs nothing per visitor because nothing calls an API: the receipt readings were recorded ahead of time, and the recipe matching is a JavaScript port of the Python engine. A test runs both on 300 kitchens and fails if they ever pick different recipes.</p>
+        <div class="shots">
+          <figure data-reveal="fade-right">
+            <img src="../../images/receipt-recipes/demo-home.jpg" alt="Demo home screen: a big Scan a new receipt card, and an In your kitchen summary with spinach and chicken breast marked use soon">
+            <figcaption>Scanning a receipt is front and center.</figcaption>
+          </figure>
+          <figure data-reveal="fade-left">
+            <img src="../../images/receipt-recipes/demo-fridge.jpg" alt="Demo fridge with its door open: items I have glow, missing ones are grey outlines, chicken breast has a use soon badge">
+            <figcaption>Every ingredient has a spot. What I have lights up.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section data-reveal>
         <h2><svg class="icon"><use href="../../icons.svg#library"/></svg>Tech stack</h2>
         <dl class="stack">
           <dt>Languages</dt>
@@ -78,9 +100,9 @@
           <dt>AI</dt>
           <dd><span class="tag">Claude Opus 5.5 (vision)</span><span class="tag">Claude Sonnet 5.5</span><span class="tag">Structured JSON outputs</span><span class="tag">Prompt design</span></dd>
           <dt>Libraries &amp; frameworks</dt>
-          <dd><span class="tag">Anthropic Python SDK</span><span class="tag">FastAPI</span><span class="tag">Uvicorn</span><span class="tag">Pydantic</span><span class="tag">Pillow</span><span class="tag">pillow-heif</span></dd>
+          <dd><span class="tag">Anthropic Python SDK</span><span class="tag">FastAPI</span><span class="tag">Uvicorn</span><span class="tag">Pydantic</span><span class="tag">Pillow</span><span class="tag">pillow-heif</span><span class="tag">pytest</span></dd>
           <dt>Tools</dt>
-          <dd><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">macOS</span></dd>
+          <dd><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">GitHub Issues API</span><span class="tag">GitHub Pages</span><span class="tag">Node.js</span><span class="tag">macOS</span></dd>
         </dl>
       </section>
 
@@ -92,6 +114,8 @@
           <li><strong>A recipe database first, AI second.</strong> Tested recipes give predictable, healthy results; AI only fills the gap and is labeled when it does.</li>
           <li><strong>A confirm step.</strong> The same receipt can read slightly differently between runs, so a quick check before picking recipes keeps results right.</li>
           <li><strong>No app to install.</strong> My Mac is the server and my phone's browser is the camera.</li>
+          <li><strong>A closed ingredient list, with a way in.</strong> Limiting Claude to known ingredients keeps matching reliable; queueing the unknown ones as GitHub issues means the list grows from what people actually buy.</li>
+          <li><strong>A demo that can't run up a bill.</strong> Recorded readings and an in-browser engine let anyone try it for free, with a test keeping the two engines in step.</li>
         </ul>
       </section>
 
@@ -100,7 +124,8 @@
         <div class="next">
           <p><strong>Try it on real receipts from my phone.</strong> So far it's tested on three sample receipts (a faded 1994 Tesco receipt and two Walmart receipt photos) in a phone-sized browser.</p>
           <p><strong>Make results more reliable.</strong> Check that AI-written recipes use only what I bought, enforce the different-style rule on them, grow the recipe database, and remember my corrections so a repeat item reads the same way every time.</p>
-          <p><strong>Later:</strong> real nutrition data from USDA FoodData Central, saved recipes, dietary preferences, and a passcode so only I can use it.</p>
+          <p><strong>Bring the cozy design to the phone page.</strong> The demo's pantry, fridge and receipt screens become the real app's look.</p>
+          <p><strong>Later:</strong> real nutrition data from USDA FoodData Central, saved recipes, dietary and allergy preferences, and a passcode so only I can use it.</p>
         </div>
       </section>
     </article>
