@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receipt Recipes · Edison Guanuna</title>
+  <meta name="description" content="Photograph a grocery receipt, get 2 healthy recipes you can make with what you bought.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../style.css?v=5">
+</head>
+<body>
+
+  <main class="wrap">
+    <a class="back" href="../../"><svg class="icon"><use href="../../icons.svg#arrow-left"/></svg>All projects</a>
+
+    <article class="project">
+      <h1>Receipt Recipes</h1>
+      <div class="meta">
+        <span class="tag">December 2026</span>
+        <span class="tag">In progress</span>
+        <span class="tag">Python</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">Claude API</span>
+        <a class="tag" href="https://github.com/edguanuna/receipt-recipes"><svg class="icon"><use href="../../icons.svg#github"/></svg>Code on GitHub</a>
+      </div>
+
+      <p class="lede">After a grocery run it's not always obvious what to cook. This app lets me take a photo of the receipt on my phone and get back 2 healthy recipes I can make with what I just bought, assuming basics like salt, oil and spices are already in the kitchen.</p>
+
+      <div class="shots">
+        <figure data-reveal="fade-right">
+          <img src="../../images/receipt-recipes/confirm.jpg" alt="Check-your-groceries page: receipt lines like MLD WHT CHDR mapped to cheddar cheese, each with a checkbox and dropdown">
+          <figcaption>Claude reads the receipt's abbreviations; I confirm or fix the list.</figcaption>
+        </figure>
+        <figure data-reveal="fade-left">
+          <img src="../../images/receipt-recipes/recipes.jpg" alt="Recipes page: an American tuna melt and an Asian tuna fried rice, plus add-one-more-ingredient ideas">
+          <figcaption>Two recipes in different styles, plus "add one more ingredient" ideas.</figcaption>
+        </figure>
+      </div>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#camera"/></svg>How it works</h2>
+        <ol>
+          <li><strong>Take a photo.</strong> On my phone I open a page served by my Mac over home Wi-Fi and photograph the receipt.</li>
+          <li><strong>Claude reads it.</strong> Claude Opus 5.5 turns each line into structured JSON and maps store abbreviations to a fixed ingredient list: <code>MLD WHT CHDR</code> becomes cheddar cheese, snacks and household items are left out, and voided lines are skipped. No store-specific code database needed.</li>
+          <li><strong>I confirm the groceries.</strong> Reading isn't perfectly consistent, so I check the list, fix anything wrong, and add what it missed.</li>
+          <li><strong>The Mac picks 2 recipes.</strong> A database of 41 healthy recipes is matched against my groceries. If fewer than 2 fit, Claude Sonnet 5.5 writes one using only what I bought, labeled as AI-written. Each card has a "show me a different recipe" button.</li>
+        </ol>
+
+        <div class="figs" style="grid-template-columns: 1fr;">
+          <figure>
+            <img src="../../images/receipt-recipes/architecture.jpg" alt="Diagram: phone sends the photo to the Mac server, which calls Claude Opus to read it; confirmed groceries go back to the server, which picks recipes from its database and calls Claude Sonnet only if needed">
+            <figcaption>Claude reads the receipt; picking recipes runs on the Mac with no AI unless the database comes up short.</figcaption>
+          </figure>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><svg class="icon"><use href="../../icons.svg#sparkles"/></svg><b>2</b><span>recipes per receipt</span></div>
+          <div class="stat"><svg class="icon"><use href="../../icons.svg#library"/></svg><b>41</b><span>healthy recipes in the database</span></div>
+          <div class="stat"><svg class="icon"><use href="../../icons.svg#cpu"/></svg><b>2</b><span>Claude models, each with one job</span></div>
+        </div>
+      </section>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#route"/></svg>Picking two different recipes</h2>
+        <p>Every recipe has a slot for each ingredient, and a slot can accept substitutes (chicken breast or thighs). A recipe is makeable when every required slot is filled by something I bought or a pantry basic. Its score is mostly how many of my groceries it uses, plus a small bonus for protein per calorie.</p>
+        <p>To keep the two picks from being near-duplicates, each recipe becomes a vector across five groups: cooking style (40%), main protein (25%), ingredients (20%), meal type (10%) and cooking method (5%). Similarity is the dot product, from 0 to 1. Each next recipe is chosen by <em>0.5 × quality − 0.5 × similarity to what's already shown</em>, a method from search ranking called maximal marginal relevance, with a small penalty for breakfast-only or snack-only dishes so the second pick is usually a full meal.</p>
+        <p>Recipes missing exactly one ingredient become "add one more ingredient" suggestions, like <em>+ cucumber → Tuna Rice Bowl with Cucumber</em>.</p>
+      </section>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#library"/></svg>Tech stack</h2>
+        <dl class="stack">
+          <dt>Languages</dt>
+          <dd><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></dd>
+          <dt>AI</dt>
+          <dd><span class="tag">Claude Opus 5.5 (vision)</span><span class="tag">Claude Sonnet 5.5</span><span class="tag">Structured JSON outputs</span><span class="tag">Prompt design</span></dd>
+          <dt>Libraries &amp; frameworks</dt>
+          <dd><span class="tag">Anthropic Python SDK</span><span class="tag">FastAPI</span><span class="tag">Uvicorn</span><span class="tag">Pydantic</span><span class="tag">Pillow</span><span class="tag">pillow-heif</span></dd>
+          <dt>Tools</dt>
+          <dd><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">macOS</span></dd>
+        </dl>
+      </section>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#lightbulb"/></svg>Decisions that mattered</h2>
+        <ul>
+          <li><strong>No store-code database.</strong> Every chain abbreviates differently and there's no universal list, so Claude maps receipt lines to my own fixed ingredient list instead.</li>
+          <li><strong>Two models, each where it fits.</strong> Opus only for reading messy receipt photos; the cheaper Sonnet for the occasional written recipe.</li>
+          <li><strong>A recipe database first, AI second.</strong> Tested recipes give predictable, healthy results; AI only fills the gap and is labeled when it does.</li>
+          <li><strong>A confirm step.</strong> The same receipt can read slightly differently between runs, so a quick check before picking recipes keeps results right.</li>
+          <li><strong>No app to install.</strong> My Mac is the server and my phone's browser is the camera.</li>
+        </ul>
+      </section>
+
+      <section data-reveal>
+        <h2><svg class="icon"><use href="../../icons.svg#rocket"/></svg>Next steps</h2>
+        <div class="next">
+          <p><strong>Try it on real receipts from my phone.</strong> So far it's tested on three sample receipts (a faded 1994 Tesco receipt and two Walmart receipt photos) in a phone-sized browser.</p>
+          <p><strong>Make results more reliable.</strong> Check that AI-written recipes use only what I bought, enforce the different-style rule on them, grow the recipe database, and remember my corrections so a repeat item reads the same way every time.</p>
+          <p><strong>Later:</strong> real nutrition data from USDA FoodData Central, saved recipes, dietary preferences, and a passcode so only I can use it.</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Edison Guanuna</span>
+      <a href="https://github.com/edguanuna">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous"></script>
+  <script src="../../site.js?v=5"></script>
+</body>
+</html>
